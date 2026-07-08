@@ -1,15 +1,14 @@
 package main
 
 import (
+	"log"
+	"os"
+
 	"github.com/zzl/go-winapi-gen/codegen"
 	"github.com/zzl/go-winapi-gen/gomodel"
 	"github.com/zzl/go-winapi-gen/utils"
 	"github.com/zzl/go-winmd/apimodel"
 	"github.com/zzl/go-winmd/mdmodel"
-	"log"
-	"os"
-	"os/exec"
-	"path/filepath"
 )
 
 func main() {
@@ -98,6 +97,26 @@ func main() {
 			//
 			"System.WinRT",
 			"Storage.Xps", //?
+			"Storage",
+			"Storage.Cabinets",
+			"Storage.CloudFilters",
+			"Storage.Compression",
+			"Storage.DistributedFileSystem",
+			"Storage.FileHistory",
+			"Storage.FileSystem",
+			"Storage.Imapi",
+			"Storage.IndexServer",
+			"Storage.InstallableFileSystems",
+			"Storage.IscsiDisc",
+			"Storage.Jet",
+			"Storage.Nvme",
+			"Storage.OfflineFiles",
+			"Storage.OperationRecorder",
+			"Storage.Packaging",
+			"Storage.Packaging.Appx",
+			"Storage.ProjectedFileSystem",
+			"Storage.StructuredStorage",
+			"Storage.Vhd",
 		},
 		DllImports: []string{
 			"advapi32", "comctl32", "comdlg32", "gdi32",
@@ -106,6 +125,7 @@ func main() {
 			"user32", "uxtheme", "version", "userenv",
 			//"imagehlp",
 			//
+			"cldapi",
 			"api-ms-win-core-winrt-string-l1-1-0",
 			"api-ms-win-core-winrt-l1-1-0",
 		},
@@ -128,8 +148,8 @@ func main() {
 	generator.PrefixEnumValuesWithTypeName = false
 	generator.Gen()
 
-	absOutput, _ := filepath.Abs(outputDir)
-	_ = exec.Command("gofmt", "-s", "-w", absOutput).Run()
+	//absOutput, _ := filepath.Abs(outputDir)
+	//_ = exec.Command("gofmt", "-s", "-w", absOutput).Run()
 
 	println("Done.")
 }
